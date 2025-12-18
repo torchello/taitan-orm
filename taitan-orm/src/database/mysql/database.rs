@@ -21,6 +21,10 @@ impl MySqlDatabase {
     pub fn get_pool(&self) -> Result<&MySqlPool> {
         Ok(&self.pool)
     }
+
+    pub fn from_pool(pool: MySqlPool) -> Self {
+        Self { pool }
+    }
 }
 
 impl SqlGenericExecutor for MySqlDatabase {
